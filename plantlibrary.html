@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Plant Library</title>
+    <!-- Link your CSS stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+    <nav class="site-nav" aria-label="Main Navigation">
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="troubleshooting.html">What Is Wrong with My Plant Troubleshooting</a></li>
+    <li><a href="plantlibrary.html">The Plant Library</a></li>
+    <li><a href="qa.html">Q&A</a></li>
+  </ul>
+</nav>
+    </header>
+    <main class="research-container">
+        <h1>Botanical Research Library</h1>
+        <p>Search Trefle's plant database using common plant names to obtain the scientific name.</p>
+
+        <!-- Search Form -->
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="e.g. Golden Pothos, Monstera..." />
+            <button id="searchBtn">Search Trefle</button>
+        </div>
+
+        <!-- Loading message / Status -->
+        <p id="statusMessage" class="hidden">Searching botanical records...</p>
+
+        <!-- Results Grid where JavaScript will inject plant cards -->
+        <div id="resultsGrid" class="research-results-grid"></div>
+    </main>
+
+    <!-- Link your external JavaScript file with defer so HTML loads first -->
+    <script src="script.js" defer></script>
+    "Data provided by Trefle.io (CC-BY-4.0)"
+    
+</body>
+</html>
