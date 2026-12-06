@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plant Troubleshooting — Houseplant Care Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <header>
+    <nav class="site-nav" aria-label="Main Navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="troubleshooting.html" aria-current="page">Plant Troubleshooting</a></li>
+        <li><a href="plantlibrary.html">The Plant Library</a></li>
+        <li><a href="commonmisconceptions.html">Common Misconceptions</a></li>
+      </ul>
+    </nav>
+    <h1>Plant Troubleshooting</h1>
+  </header>
+
+  <main class="research-container">
+    <div id="root"></div>
+  </main>
+
+  <script type="text/babel">
+    const CATEGORY_CLASS = {
+  Watering: "cat-watering",
+  Light: "cat-light",
+  Pests: "cat-pests",
+  Location: "cat-location",
+  Air: "cat-air"
+};
+  const CATEGORY_PILL_CLASS = {
+  Watering: "pill-watering",
+  Light: "pill-light",
+  Pests: "pill-pests",
+  Location: "pill-location",
+  Air: "pill-air"
+};
+    const { useState } = React;
+
+    const CATEGORIES = ["All", "Watering", "Light", "Pests", "Location", "Air"];
+
+    const PLANT_ISSUES = [
+      {
+        id: "overwatering-yellow",
+        category: "Watering",
+        title: "Soft Yellow Leaves & Soggy Soil",
+        summary: "Lower leaves turn mushy yellow and soil stays wet for days.",
+        cause: "Overwatering, clogged drainage holes, or a pot holding too much moisture.",
+        steps: [
+          "Check for open drainage holes and empty standing water from the saucer.",
+          "Wait until the top 1 to 2 inches of soil feel dry before watering again (Note: you can use your finger or a bamboo skewer).",
+          "Trim spent yellow leaves and repot into well-draining mix, and smaller pot if roots are mushy."
+        ]
+      },
+      {
+        id: "underwatering-wilting",
+        category: "Watering",
+        title: "Dry Soil & Drooping Leaves",
+        summary: "Leaves droop or curl while soil feels dry and pulls from pot edges.",
+        cause: "Underwatering or dry soil repelling water down the sides.",
+        steps: [
+          "Water thoroughly until moisture reaches the root ball and drains out the bottom.",
+          "Bottom-water in a basin for 20–30 minutes if water runs straight through.",
+          "Check soil moisture regularly instead of waiting for severe wilting."
+        ]
+      },
+      {
+        id: "leggy-growth",
+        category: "Light",
+        title: "Leggy or Stretching Stems",
+        summary: "Long gaps between leaves and smaller new foliage.",
+        cause: "Insufficient light for the plant's growth rate.",
+        steps: [
+          "Move closer to a bright window or add a dedicated grow light.",
+          "Rotate the pot a quarter turn weekly for balanced growth.",
+          "Prune stretched stems just above a leaf node to encourage bushiness, you can also propagate them and return them to the mother plant."
+        ]
+      },
+      {
+        id: "sun-scorch",
+        category: "Light",
+        title: "Bleached or Scorched Leaf Patches",
+        summary: "Pale, white, or crispy brown patches on sun-facing leaves.",
+        cause: "Harsh direct sunlight or sudden bright exposure.",
+        steps: [
+          "Pull back from direct sun or soften rays with a sheer curtain, or window film.",
+          "Acclimate gradually over 1 to 2 weeks when moving to brighter light.",
+          "Keep healthy green foliage intact; trim only heavily damaged spots."
+        ]
+      },
+      {
+        id: "spider-mites-webbing",
+        category: "Pests",
+        title: "Fine Webbing or Tiny Speckles",
+        summary: "Delicate webbing on stems/leaves and tiny pale or yellow dots.",
+        cause: "Spider mites feeding on leaf sap.",
+        steps: [
+          "Isolate the plant away from other houseplants immediately, you can use a bathtub, sink or container.",
+          "Wipe leaves and undersides with a damp cloth or rinse thouroughly with water.",
+          "Apply insecticidal soap or neem oil and repeat every 5–7 days, if using neem oil, apply in the evening to avoid leaf burn."
+        ]
+      },
+      {
+        id: "mealybugs-gnats",
+        category: "Pests",
+        title: "White Cottony Tufts or Soil Gnats",
+        summary: "Fluffy white spots in leaf joints or tiny flies near damp soil.",
+        cause: "Mealybugs on foliage/nodes or fungus gnat larvae in wet topsoil.",
+        steps: [
+          "Dab mealybugs with 70% alcohol on a cotton swab and isolate the plant.",
+          "Let topsoil dry out between waterings to reduce fungus gnats.",
+          "Use sticky traps near the soil surface to catch adult gnats.",
+          "Use mosquito dunks or bits to treat fungus gnat larvae in the soil."
+        ]
+      },
+      {
+        id: "move-shock-drop",
+        category: "Location",
+        title: "Sudden Leaf Drop After Moving",
+        summary: "Leaves fall soon after changing rooms or window spots.",
+        cause: "Adjustment stress from new light, temperature, or surroundings.",
+        steps: [
+          "Keep the plant in one steady spot instead of moving it repeatedly.",
+          "Water moderately without over-correcting for lost leaves.",
+          "Give 2 to 3 weeks to settle before repotting or fertilizing."
+        ]
+      },
+      {
+        id: "poor-spot-placement",
+        category: "Location",
+        title: "Stalled Growth in a Dim Corner",
+        summary: "Stays alive with no new leaves for months in a dark spot.",
+        cause: "Low light or an inconvenient spot for regular care.",
+        steps: [
+          "Move to a brighter spot where you can easily check soil moisture.",
+          "Match the plant's light preference to that specific room, use a grow light if needed.",
+          "Watch new growth over several weeks for firmer leaves and color."
+        ]
+      },
+      {
+        id: "dry-air-crispy-tips",
+        category: "Air",
+        title: "Brown, Crispy Leaf Tips in Dry Air",
+        summary: "Leaf tips or edges dry out and turn brown in dry indoor air.",
+        cause: "Low room humidity or dry air currents.",
+        steps: [
+          "Group plants together",
+          "Run a humidifier near humidity-sensitive plants during dry periods.",
+          "Keep watering steady so dry air and dryness do not stack.",
+          "Watch for cold drafts from AC vents or open doors, and move plants away from those areas."
+        ]
+      },
+      {
+        id: "drafts-stagnant-air",
+        category: "Air",
+        title: "Draft Stress or Stagnant Musty Air",
+        summary: "Sudden wilting near vents/doors or musty, slow-drying soil.",
+        cause: "HVAC vent blasts, drafty doors, or stagnant air around the pot.",
+        steps: [
+          "Move away from AC/heating vents, open doors, and drafty window gaps.",
+          "Ensure gentle room airflow so soil moisture evaporates evenly.",
+          "Recheck leaf firmness after a few days away from the draft."
+        ]
+      }
+    ];
+
+    function PlantSymptomApp() {
+      const [selectedCategory, setSelectedCategory] = useState("All");
+      const [filterQuery, setFilterQuery] = useState("");
+      const [selectedId, setSelectedId] = useState(PLANT_ISSUES[0].id);
+
+      const filteredIssues = PLANT_ISSUES.filter((issue) => {
+        const matchesCategory =
+          selectedCategory === "All" || issue.category === selectedCategory;
+        const q = filterQuery.trim().toLowerCase();
+        const matchesText =
+          !q ||
+          issue.title.toLowerCase().includes(q) ||
+          issue.summary.toLowerCase().includes(q) ||
+          issue.cause.toLowerCase().includes(q) ||
+          issue.category.toLowerCase().includes(q);
+        return matchesCategory && matchesText;
+      });
+
+      const activeIssue =
+        filteredIssues.find((issue) => issue.id === selectedId) ||
+        filteredIssues[0] ||
+        null;
+
+      function handleCategoryChange(category) {
+        setSelectedCategory(category);
+        const firstInCategory = PLANT_ISSUES.find(
+          (issue) => category === "All" || issue.category === category
+        );
+        if (firstInCategory) {
+          setSelectedId(firstInCategory.id);
+        }
+      }
+
+      return (
+        <section className="summary-section">
+          <div className="category-bar" role="group" aria-label="Filter by issue category">
+            {CATEGORIES.map((category) => {
+              const isSelected = selectedCategory === category;
+              const pillColorClass = CATEGORY_PILL_CLASS[category] || "";
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  className={`category-pill ${pillColorClass} ${isSelected ? "active-pill" : ""}`}
+                  aria-pressed={isSelected}
+                  onClick={() => handleCategoryChange(category)}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="search-box">
+            <label htmlFor="issueFilter" className="visually-hidden">
+              Search symptoms or causes
+            </label>
+            <input
+              id="issueFilter"
+              type="text"
+              placeholder="Search symptoms, causes, or categories (e.g. webbing, vent, humidity)..."
+              value={filterQuery}
+              onChange={(e) => setFilterQuery(e.target.value)}
+            />
+          </div>
+
+          {filteredIssues.length > 0 ? (
+            <div className="troubleshoot-split">
+              <div className="troubleshoot-cards-col" role="group" aria-label="Plant symptoms">
+                {filteredIssues.map((issue) => {
+                  const isSelected = activeIssue && issue.id === activeIssue.id;
+                  return (
+                    <button
+                      key={issue.id}
+                      type="button"
+                      className={`summary-card symptom-btn ${CATEGORY_CLASS[issue.category] || ""} ${isSelected ? "selected-card" : ""}`}
+                      aria-pressed={isSelected}
+                      onClick={() => setSelectedId(issue.id)}
+                    >
+                      <span className="issue-tag">{issue.category}</span>
+                      <h3>{issue.title}</h3>
+                      <p>{issue.summary}</p>
+                    </button>
+                  );
+                })}
+              </div>
+                {activeIssue && (
+                <article
+                  className={`troubleshoot-detail side-panel ${CATEGORY_CLASS[activeIssue.category] || ""}`}
+                >
+                  <span className="issue-tag">{activeIssue.category}</span>
+                  <h2>{activeIssue.title}</h2>
+                  <p><strong>Likely cause:</strong> {activeIssue.cause}</p>
+                  <h3>What to do</h3>
+                  <ul className="plant-list">
+                    {activeIssue.steps.map((step) => (
+                      <li key={step}>{step}</li>
+                    ))}
+                  </ul>
+                </article>
+              )}
+            </div>
+          ) : (
+            <p className="tip-box">
+              No plant issues match that filter. Try another keyword or switch back to <strong>All</strong>.
+            </p>
+          )}
+        </section>
+      );
+    }
+
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<PlantSymptomApp />);
+  </script>
+</body>
+</html>
